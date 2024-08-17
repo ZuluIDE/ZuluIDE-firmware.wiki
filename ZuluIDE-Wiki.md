@@ -1,4 +1,4 @@
-ZuluIDE™ Firmware
+ZuluIDE
 =================
 
 ZuluIDE™ is a hardware interface between IDE bus and SD cards.
