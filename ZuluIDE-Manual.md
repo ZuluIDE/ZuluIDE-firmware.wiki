@@ -58,7 +58,7 @@ The status led will blink continuously when card is not present, then blink once
 
 Programming & bootloader
 ------------------------
-For RP2040-based boards, the USB programming uses `.uf2` format file that can be copied to the virtual USB drive that shows up in USB bootloader mode, which is enabled with DIP switch.
+For both ZuluIDE RP2040 and V2 boards, the USB programming uses `.uf2` format file that can be copied to the virtual USB drive that shows up in USB bootloader mode, which is enabled by holding down the BOOTLDR button when powering the board on. Under normal circumstances, you should simply copy the .bin file to the root of your SD card, then insert it in to your ZuluIDE and power it on.
 
 - There is a custom SD-card bootloader that loads new firmware from SD card on boot.
 - The firmware file name must be e.g. `ZuluIDE.bin` or `ZuluIDEv1_0_2023-xxxxx.bin`.
@@ -115,9 +115,9 @@ Origins and License
 This firmware is original work developed by Rabbit Hole Computing™.
 It is closely related to [ZuluSCSI](https://github.com/ZuluSCSI/ZuluSCSI-firmware), but starts from fresh beginnings.
 
-The RP2040-microcontroller firmware code is licensed under the GPL version 3 or any later version.
+The RP2040 firmware code is licensed under the GPL version 3 or any later version.
 
-The RP2040 platform utilizes a separate ICE5LP2K FPGA for IDE bus communication.
+The ZuluIDE V1 (RP2040) platform utilizes a separate ICE5LP2K FPGA for IDE bus communication.
 Bitstream for the FPGA is provided in binary format and is licensed for free use and distribution on hardware produced by Rabbit Hole Computing™.
 Communication between the FPGA and the CPU uses QSPI interface documented in [rp2040_fpga.h](lib/ZuluIDE_platform_RP2040/rp2040_fpga.h).
 
