@@ -9,7 +9,7 @@ enable_usb_mass_storage = 1
 
 Once this parameter is set in the INI fille, when the ZuluIDE powers on, if a USB host is detected, it will automatically enter USB mass storage mode and expose the contents of the SD card as a USB Mass Storage device. With ZuluIDE V2 and RP2040, throughput is limited to approximately one megabyte per second, which is the maximum that the on-board USB controller supports (USB 2.0 Full Speed).
 
-If no USB host is detected, the ZuluIDE firmware will initialize as a normal storage device.
+If no USB host is detected, the ZuluIDE firmware will initialize as a normal CD-ROM emulation device.
 
 Limitations
 -----------
