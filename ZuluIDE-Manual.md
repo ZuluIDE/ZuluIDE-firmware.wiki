@@ -1,27 +1,34 @@
 ZuluIDE
 =================
 
-ZuluIDE™ is a hardware interface between IDE bus and SD cards.
-Currently it supports emulating ATAPI CD-ROM drives, Zip Drive 100, and a generic removable drive by providing access to image files stored on an SD card.
+ZuluIDE™ is a hardware interface between IDE bus and SD cards. Volumes are represented as image files stored on an SD card. 
+
+ZuluIDE supports emulation of the following devices:
+* Rigid hard drive (raw or VHD v1)
+* ATAPI CD-ROM drive
+* Zip Drive 100
+* Generic ATAPI removable drive 
 
 Drive Types
 -----------
 There are three ways to specify drive type
+1) If no prefix or `Device = [type]` used the drive will default to CD-ROM
+
+2) Use an image filename prefix of:
+    - CDRM - for a CD-ROM drive
+    - ZIPD - for a Zip Drive 100
+    - REMV - for a generic removable file
+    - HDDR - for a hard drive images
+
 1) In the zuluide.ini file under `[IDE]` set `Device = "[Type]"`
     - `CDROM` - CD-ROM drive
     - `Zip100` - Iomega Zip Drive 100
     - `Removable` - Generic removable device
-2) Use a image filename prefix of:
-    - cdrm - for a CD-ROM drive
-    - zipd - for a Zip Drive 100
-    - remv - for a generic removable file
-    - hddr - for a hard drive images
-3) If no prefix or `Device = [type]` used the drive will default to CD-ROM
 
 Image files
 -----------
-- Currently `.iso` image files, as well as `.bin/.cue` files, are supported for the CD-ROM drive. The images are  used alphabetically. 
-- For Zip drives and removable drives the extension is optional but also any extension is valid, except for `.iso`, `.bin/.cue`, and any extension on the [ignored list](#ignored-list). The images are used in alphabetic order.
+- Currently `.iso` image files, as well as `.bin/.cue` files, are supported for the CD-ROM drive. The images are used alphabetically, by default. 
+- For Zip drives and generic ATAPI removable drives, the extension is optional but also any extension is valid, except for `.iso`, `.bin/.cue`, and any extension on the [ignored list](#ignored-list). The images are used in alphabetic order.
 - If a prefix to specify the drive is used, all other files that wish to be inserted and ejected into the drive must have the same prefix. The files are used alphabetically.
  - If ZuluIDE has defaulted to a CD-ROM drive, the first image that it finds on the SD card will be used as a CD. This filename is logged to zululog.txt
 
@@ -29,7 +36,7 @@ Any file on the [ignored list](#ignored-list) will not be used as an device imag
 
 Cycling Images
 --------------
-Currently the only way to cycle to the next image for a removable device is the eject the medium via the operating system. This will load the next valid file in alphabetic order.
+ZuluIDE V2 has a dedicated hardware eject button and pin header. Additionally, sending the eject command from within an operating system will cycle to the next image, in alphabetical order.
 
 USB Mass Storage
 ----------------
