@@ -48,7 +48,8 @@ Log files and error indications
 Log messages are stored in `zululog.txt`, which is cleared on every boot.
 Normally only basic initialization information is stored, but switching the `DEBUG` DIP switch on will cause every IDE command to be logged, once the board is power cycled.
 
-The indicator LED will normally report disk access.
+The activity LED will normally report disk access.
+
 It also reports following status conditions:
 
 - 1 fast blink on boot: Image file loaded successfully
@@ -68,8 +69,8 @@ Programming & bootloader
 For both ZuluIDE RP2040 and V2 boards, the USB programming uses `.uf2` format file that can be copied to the virtual USB drive that shows up in USB bootloader mode, which is enabled by holding down the BOOTLDR button when powering the board on. Under normal circumstances, you should simply copy the .bin file to the root of your SD card, then insert it in to your ZuluIDE and power it on.
 
 - There is a custom SD-card bootloader that loads new firmware from SD card on boot.
-- The firmware file name must be e.g. `ZuluIDE.bin` or `ZuluIDEv1_0_2023-xxxxx.bin`.
-- Firmware update takes about 1 second, during which the LED will flash rapidly.
+- The firmware file name must not be changed or re-named when placing it on an SD card
+- The update takes about three seconds, during which the LED will flash rapidly.
 - When successful, the bootloader removes the update file and continues to main firmware.
 
 DIP switches
@@ -77,7 +78,7 @@ DIP switches
 There are 3 DIP switches on board:
 
 1. **CABLE SEL**: Enable cable selection of IDE drive id
-2. **PRI/SEC**: When CABLE SEL is off, this DIP switch determins IDE drive id. Set to OFF for primary drive and ON for secondary.
+2. **PRI/SEC**: When CABLE SEL is off, this DIP switch determines IDE drive id. Set to OFF for primary drive and ON for secondary.
 3. **DEBUG**: Enable debug log messages
 
 In addition to the DIP switches, there is a momentary-contact button,
@@ -85,8 +86,7 @@ labeled BOOTLDR. If the bootloader button is held down at power-on,
 the board will not load its firmware, and will instead boot the in-ROM
 bootloader, and will wait for a .uf2 file to be copied to it via USB.
 
-In hardware revisions before PCB Rev 2023e there is a fourth DIP
-switch for BOOTLDR instead of a button.
+In ZuluIDE V1 (RP2040) hardware revisions before PCB Rev 2023e there is a fourth DIP switch for BOOTLDR instead of a button.
 
 Project structure
 -----------------
@@ -116,6 +116,16 @@ In gdb, use `load` to upload the firmware and `run` to restart from beginning.
 
 Theoretically you can also use the platformio `pio debug` command, but currently it doesn't seem to work with picoprobe.
 
+Ignored List
+------------
+Any file or directory that begins with a non-alphanumeric character is ignored by the ZuluIDE firmware, as well as any file that starts with zulu.
+
+The following common compression extensions are ignored:
+ ".tar", ".tgz", ".gz", ".bz2", ".tbz2", ".xz", ".zst", ".z", ".zip", ".zipx", ".rar", ".lzh", ".lha", ".lzo", ".lz4", ".arj", ".dmg", ".hqx", ".cpt", ".7z", ".s7z"
+
+The following document extensions are ignored:
+".cue", ".txt", ".rtf", ".md", ".nfo", ".pdf", ".doc"
+
 Origins and License
 -------------------
 
@@ -127,13 +137,3 @@ The RP2040 firmware code is licensed under the GPL version 3 or any later versio
 The ZuluIDE V1 (RP2040) platform utilizes a separate ICE5LP2K FPGA for IDE bus communication.
 Bitstream for the FPGA is provided in binary format and is licensed for free use and distribution on hardware produced by Rabbit Hole Computing™.
 Communication between the FPGA and the CPU uses QSPI interface documented in [rp2040_fpga.h](lib/ZuluIDE_platform_RP2040/rp2040_fpga.h).
-
-Ignored List
-------------
-Any file or directory that begins with a non-alphanumeric character is ignored by the ZuluIDE firmware, as well as any file that starts with zulu.
-
-The following common compression extensions are ignored:
- ".tar", ".tgz", ".gz", ".bz2", ".tbz2", ".xz", ".zst", ".z", ".zip", ".zipx", ".rar", ".lzh", ".lha", ".lzo", ".lz4", ".arj", ".dmg", ".hqx", ".cpt", ".7z", ".s7z"
-
-The following document extensions are ignored:
-".cue", ".txt", ".rtf", ".md", ".nfo", ".pdf", ".doc"
