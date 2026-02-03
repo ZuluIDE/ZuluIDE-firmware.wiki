@@ -15,10 +15,10 @@ There are three ways to specify drive type
 1) If no prefix or `Device = [type]` used the drive will default to CD-ROM
 
 2) Use an image filename prefix of:
-    - CDRM - for a CD-ROM drive
-    - ZIPD - for a Zip Drive 100
-    - REMV - for a generic removable file
-    - HDDR - for a hard drive images
+    - `CDRM` - for a CD-ROM drive
+    - `ZIPD` - for a Zip Drive 100
+    - `REMV` - for a generic removable file
+    - `HDDR` - for a hard drive images
 
 1) In the zuluide.ini file under `[IDE]` set `Device = "[Type]"`
     - `CDROM` - CD-ROM drive
