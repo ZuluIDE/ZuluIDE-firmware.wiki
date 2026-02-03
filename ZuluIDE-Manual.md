@@ -61,7 +61,7 @@ In crashes the firmware will also attempt to save information into `zuluerr.txt`
 
 Hotplugging
 -----------
-The firmware supports hot-plug removal and reinsertion of SD card.
+The firmware supports hot-plug removal and reinsertion of SD card. IDE/ATA-side hotplugging is not supported.
 The status led will blink continuously when card is not present, then blink once when card is reinserted successfully.
 
 Programming & bootloader
