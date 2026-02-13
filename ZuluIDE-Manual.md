@@ -34,6 +34,15 @@ Image files
 
 Any file on the [ignored list](#ignored-list) will not be used as an device image.
 
+The ZuluIDE firmware can also create empty image files for you. To use this functionality, simply create an empty text file, with the following naming convention. The text file does not need to contain any data/text in the file itself. Only the filename is parsed by the ZuluIDE firmware.
+
+To create an empty, unformatted hard drive image file:
+* `Create 128MB ZIPD <myImageName>.bin.txt` will cause the ZuluIDE firmware to create an empty image file of Zip drive type and populate it with zeroes.
+To create an empty, unformatted Zip drive image file:
+* `Create 128MB HDDR <myImageName>.bin.txt` will cause the ZuluIDE firmware to create an empty image file of Hard Drive type and populate it with zeroes.
+
+ZuluIDE firmware can only create images for emulated rigid HDDs and ATAPI Zip drives, not ISOs or any other format.
+
 Cycling Images
 --------------
 ZuluIDE V2 has a dedicated hardware eject button and pin header. Additionally, sending the eject command from within an operating system will cycle to the next image, in alphabetical order.
