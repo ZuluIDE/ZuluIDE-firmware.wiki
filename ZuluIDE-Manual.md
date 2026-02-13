@@ -34,7 +34,7 @@ Supported Image file formats
 
 Any file on the [ignored list](#ignored-list) will not be used as a device image.
 
-Creating empty/zero-byte image files internally.
+Creating empty/zero-byte image files via ZuluIDE
 =================
 The ZuluIDE firmware can also create empty image files for you. To use this functionality, simply create an empty text file, with the following naming convention. The text file does not need to contain any data/text in the file itself. Only the filename is parsed by the ZuluIDE firmware.
 
