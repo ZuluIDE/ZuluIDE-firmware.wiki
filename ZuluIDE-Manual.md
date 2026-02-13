@@ -25,15 +25,17 @@ There are three ways to specify drive type
     - `Zip100` - Iomega Zip Drive 100
     - `Removable` - Generic removable device
 
-Image files
+Supported Image file formats
 -----------
 - Currently `.iso` image files, as well as `.bin/.cue` files, are supported for the CD-ROM drive. The images are used alphabetically, by default. 
 - For Zip drives and generic ATAPI removable drives, the extension is optional but also any extension is valid, except for `.iso`, `.bin/.cue`, and any extension on the [ignored list](#ignored-list). The images are used in alphabetic order.
 - If a prefix to specify the drive is used, all other files that wish to be inserted and ejected into the drive must have the same prefix. The files are used alphabetically.
  - If ZuluIDE has defaulted to a CD-ROM drive, the first image that it finds on the SD card will be used as a CD. This filename is logged to zululog.txt
 
-Any file on the [ignored list](#ignored-list) will not be used as an device image.
+Any file on the [ignored list](#ignored-list) will not be used as a device image.
 
+Creating empty/zero-byte image files internally.
+=================
 The ZuluIDE firmware can also create empty image files for you. To use this functionality, simply create an empty text file, with the following naming convention. The text file does not need to contain any data/text in the file itself. Only the filename is parsed by the ZuluIDE firmware.
 
 To create an empty, unformatted hard drive image file:
@@ -41,7 +43,9 @@ To create an empty, unformatted hard drive image file:
 To create an empty, unformatted Zip drive image file:
 * `Create 128MB HDDR <myImageName>.bin.txt` will cause the ZuluIDE firmware to create an empty image file of Hard Drive type and populate it with zeroes.
 
-ZuluIDE firmware can only create images for emulated rigid HDDs and ATAPI Zip drives, not ISOs or any other format.
+Replace <myImageName> with any descriptive text string.
+
+The ZuluIDE firmware can only create images for emulated rigid HDDs and ATAPI Zip drives, not ISOs or any other format.
 
 Cycling Images
 --------------
