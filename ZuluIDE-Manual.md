@@ -20,8 +20,9 @@ There are three ways to specify drive type
     - `REMV` - for a generic removable file
     - `HDDR` - for a hard drive images
 
-1) In the zuluide.ini file under `[IDE]` set `Device = "[Type]"`
+1) In a [zuluide.ini](https://raw.githubusercontent.com/ZuluIDE/ZuluIDE-firmware/refs/heads/main/zuluide.ini) file under `[IDE]` set `Device = "[Type]"`
     - `CDROM` - CD-ROM drive
+    - `HDDR` - Iomega Zip Drive 100
     - `Zip100` - Iomega Zip Drive 100
     - `Removable` - Generic removable device
 
