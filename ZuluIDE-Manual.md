@@ -26,13 +26,13 @@ There are three ways to specify drive type
 
 2) Use an image filename prefix of:
     - `CDRM` - for a CD-ROM drive
+    - `HDDR` - for hard drive images
     - `ZIPD` - for a Zip Drive 100
     - `REMV` - for a generic removable file
-    - `HDDR` - for a hard drive images
 
 1) In a [zuluide.ini](https://raw.githubusercontent.com/ZuluIDE/ZuluIDE-firmware/refs/heads/main/zuluide.ini) file under `[IDE]` set `Device = "[Type]"`
     - `CDROM` - CD-ROM drive
-    - `HDDR` - Iomega Zip Drive 100
+    - `HDDR` - for hard drive images
     - `Zip100` - Iomega Zip Drive 100
     - `Removable` - Generic removable device
 
