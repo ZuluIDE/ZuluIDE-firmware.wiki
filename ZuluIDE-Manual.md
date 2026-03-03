@@ -9,6 +9,16 @@ ZuluIDE supports emulation of the following devices:
 * Zip Drive 100
 * Generic ATAPI removable drive 
 
+Getting Started/Basic Use
+---------------
+If a single ISO or bin/cue file pair is present on the root directory of your SD card, it will be automatically configured as a CD-ROM drive, with no ini  need for any configuration/ini file.
+
+If multiple ISOs or BIN/CUE files are present on an SD card, they will be loaded in alphabetical order by default.
+
+If a single raw image file starting with `HDDR` is present, with no other ISO or image files present in the root directory, the image file will automatically be configured as a rigid hard disk.
+
+For more complex use cases and an reference of all valid ini file parameters, see [zuluide.ini](https://raw.githubusercontent.com/ZuluIDE/ZuluIDE-firmware/refs/heads/main/zuluide.ini) 
+
 Drive Types
 -----------
 There are three ways to specify drive type
