@@ -1,1 +1,2 @@
-Welcome to the ZuluIDE-firmware wiki!
+For usage instructions please refer to the [ZuluIDE Manual](ZuluIDE-Manual)ZuluIDE-Manual
+
