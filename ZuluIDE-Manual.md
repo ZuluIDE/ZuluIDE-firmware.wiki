@@ -17,7 +17,9 @@ If multiple ISOs or BIN/CUE files are present on an SD card, they will be loaded
 
 If a single raw image file starting with `HDDR` is present, with no other ISO or image files present in the root directory, the image file will automatically be configured as a rigid hard disk.
 
-For more complex use cases and an reference of all valid ini file parameters, see [zuluide.ini](https://raw.githubusercontent.com/ZuluIDE/ZuluIDE-firmware/refs/heads/main/zuluide.ini) 
+To get started using the ZuluIDE V2 exclusive Dual Drive operation, please refer to the [Dual Drive operation](#Dual-Drive-operation-with-ZuluIDE-V2) section of the manual.
+
+For more complex use cases and a reference of all valid ini file parameters, see [zuluide.ini](https://raw.githubusercontent.com/ZuluIDE/ZuluIDE-firmware/refs/heads/main/zuluide.ini) 
 
 Drive Types
 -----------
