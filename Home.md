@@ -1,2 +1,1 @@
-For usage instructions please refer to the [ZuluIDE Manual](ZuluIDE-Manual)ZuluIDE-Manual
-
+For usage instructions please refer to the [ZuluIDE Manual](ZuluIDE-Manual) page
