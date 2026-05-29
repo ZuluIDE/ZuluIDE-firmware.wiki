@@ -23,20 +23,20 @@ For more complex use cases and a reference of all valid ini file parameters, see
 
 Drive Types
 -----------
-There are three ways to specify drive type
-1) If no prefix or `Device = [type]` used the drive will default to CD-ROM
+There are two ways to specify drive type. If no prefix or `Device = [type]` is present in an (optional) ini file, ZuluIDE will default to CD-ROM device type.
 
-2) Use an image filename prefix of:
-    - `CDRM` - for a CD-ROM drive
+1. Use an image filename prefix of:
+    - `CDRM` - for an ATAPI CD-ROM drive
     - `HDDR` - for hard drive images
     - `ZIPD` - for a Zip Drive 100
     - `REMV` - for a generic removable file
 
-1) In a [zuluide.ini](https://raw.githubusercontent.com/ZuluIDE/ZuluIDE-firmware/refs/heads/main/zuluide.ini) file under `[IDE]` set `Device = "[Type]"`
-    - `CDROM` - CD-ROM drive
+2. In a [zuluide.ini](https://raw.githubusercontent.com/ZuluIDE/ZuluIDE-firmware/refs/heads/main/zuluide.ini) file under `[IDE]` set `Device = "[Type]"`
+    - `CDROM` - ATAPI CD-ROM drive
     - `HDDR` - for hard drive images
     - `Zip100` - Iomega Zip Drive 100
     - `Removable` - Generic removable device
+
 
 Supported Image file formats
 -----------
@@ -62,7 +62,7 @@ The ZuluIDE firmware can only create images for emulated rigid HDDs and ATAPI Zi
 
 Cycling Images
 --------------
-ZuluIDE V2 has a dedicated hardware eject button and pin header. Additionally, sending the eject command from within an operating system will cycle to the next image, in alphabetical order.
+ZuluIDE V2 has a dedicated hardware eject button and pin header. Additionally, sending the eject command from within an operating system will cycle to the next image, in alphabetical order. Wi-Fi based image selection is also available as an add-on Pico W or Pico 2W, [enabling you to perform media selection via a simple unencrypted web UI](https://github.com/ZuluIDE/ZuluIDE-HTTP-PicoW).
 
 Dual Drive operation with ZuluIDE V2
 -------------------------------------
