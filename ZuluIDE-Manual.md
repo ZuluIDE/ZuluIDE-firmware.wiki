@@ -62,7 +62,11 @@ The ZuluIDE firmware can only create images for emulated rigid HDDs and ATAPI Zi
 
 Cycling Images
 --------------
-ZuluIDE V2 has a dedicated hardware eject button and pin header. Additionally, sending the eject command from within an operating system will cycle to the next image, in alphabetical order. Wi-Fi based image selection is also available as an add-on Pico W or Pico 2W, [enabling you to perform media selection via a simple unencrypted web UI](https://github.com/ZuluIDE/ZuluIDE-HTTP-PicoW).
+ZuluIDE V2 has a dedicated hardware eject button and pin header. Additionally, sending the eject command from within an operating system will cycle to the next image, in alphabetical order. 
+
+An [OLED-enabled hardware UI PCB](https://github.com/ZuluIDE/ZuluIDE-firmware/wiki/Zulu-Control-Board) and associated 3D-printable 5.25" drive bay is [available as open source hardware](https://github.com/rabbitholecomputing/Zulu-Control-Board-I2C-OSHW). The board contains an i2c GPIO expander, and with footprints for mounting an 0.96" OLED of your choice, a pushbutton rotary encoder, as well as two buttons. These boards are available for purchase [directly from Rabbit Hole Computing for $8](https://shop.rabbitholecomputing.com/products/zulu-control-board-pcb-partially-assembled)
+
+Wi-Fi based image selection is also available as an add-on Pico W or Pico 2W, [enabling you to perform media selection via a simple unencrypted web UI](https://github.com/ZuluIDE/ZuluIDE-HTTP-PicoW).
 
 Dual Drive operation with ZuluIDE V2
 -------------------------------------
