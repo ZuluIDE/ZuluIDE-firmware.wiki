@@ -60,7 +60,7 @@ Replace <myImageName> with any descriptive text string.
 
 The ZuluIDE firmware can only create images for emulated rigid HDDs and ATAPI Zip drives, not ISOs or any other format.
 
-Cycling Images
+Removable Media Selection
 --------------
 ZuluIDE V2 has a dedicated hardware eject button and pin header. Additionally, sending the eject command from within an operating system will cycle to the next image, in alphabetical order. 
 
