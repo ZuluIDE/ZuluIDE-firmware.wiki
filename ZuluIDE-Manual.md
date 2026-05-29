@@ -155,15 +155,15 @@ In gdb, use `load` to upload the firmware and `run` to restart from beginning.
 
 Theoretically you can also use the platformio `pio debug` command, but currently it doesn't seem to work with picoprobe.
 
-Ignored List
+Ignored file suffix list
 ------------
 Any file or directory that begins with a non-alphanumeric character is ignored by the ZuluIDE firmware, as well as any file that starts with zulu.
 
-The following common compression extensions are ignored:
- ".tar", ".tgz", ".gz", ".bz2", ".tbz2", ".xz", ".zst", ".z", ".zip", ".zipx", ".rar", ".lzh", ".lha", ".lzo", ".lz4", ".arj", ".dmg", ".hqx", ".cpt", ".7z", ".s7z"
+The following common compression/container extensions are ignored if found by the ZuluIDe firmware:
+ `.zip`, `.tar`, `.tgz`, `.gz`, `.bz2`, `.tbz2`, `.xz`, `.zst`, `.z`, `.zipx`, `.rar`, `.lzh`, `.lha`, `.lzo`, `.lz4`, `.arj`, `.dmg`, `.hqx`, `.cpt`, `.7z`, `.s7z`
 
 The following document extensions are ignored:
-".cue", ".txt", ".rtf", ".md", ".nfo", ".pdf", ".doc"
+`.txt`, `.rtf`, `.md`, `.nfo`, `.pdf`, `.doc`
 
 Origins and License
 -------------------
